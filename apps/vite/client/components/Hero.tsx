@@ -52,7 +52,26 @@ export function Hero({ aura }: { aura: number }) {
       </motion.div>
       <motion.div style={{ y: p2Y, x: p2X, rotate: p2R, scale: p2S }} className="pointer-events-none absolute bottom-2 left-[2%] z-[5] w-32 sm:w-40 md:bottom-auto md:left-auto md:right-[2%] md:top-[8%] md:w-96" data-oid="439a1ee64e" data-oid-style-dynamic="y,x,rotate,scale">
         <motion.div initial={{ opacity: 0, y: 80, rotate: 18 }} animate={{ opacity: 1, y: [0, -14, 0], rotate: [6, -3, 6] }} transition={{ opacity: { duration: 0.8 }, y: { repeat: Infinity, duration: 3.4, ease: "easeInOut" }, rotate: { repeat: Infinity, duration: 4.2, ease: "easeInOut" } }} data-oid="db5e43dfff">
-          <img src={assetPath("mercury-attachments/holii-mano-mascota.png")} alt="Mascota HOLii: la mano" className="w-full drop-shadow-[8px_10px_0_var(--foreground)]" onError={(e) => { e.currentTarget.hidden = true }} data-oid="4b921bff99" />
+          <div className="relative rounded-xl border-2 border-foreground bg-[linear-gradient(135deg,var(--accent),var(--secondary)_50%,var(--primary))] p-ds-xs shadow-[6px_6px_0_var(--foreground)] md:p-ds-sm" data-oid="1dab61a4d5">
+            <span className="absolute -top-3 left-ds-sm z-10 inline-flex items-center gap-ds-xs whitespace-nowrap rounded-full border-2 border-foreground bg-background px-ds-sm font-caption text-[9px] uppercase md:-top-4 md:text-xs" data-oid="5795c40e95">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-destructive" data-oid="0583a84cef" />
+              En vivo · La Mano
+            </span>
+            <span className="absolute -bottom-3 -right-2 z-10 rotate-6 whitespace-nowrap rounded-full border-2 border-foreground bg-accent px-ds-sm font-heading text-[9px] uppercase md:-bottom-4 md:text-xs" data-oid="30b8b412e0">+500 aura</span>
+            <div className="overflow-hidden rounded-lg border-2 border-foreground bg-muted" data-oid="58a40a4c2e">
+          <video
+            src={assetPath("mercury-assets/urn_aaid_sc_US_2621923c-158d-432c-8707-ad5061baf862-anima_este_personaje_con_movimie_418643_vIz.mp4")}
+            poster={assetPath("mercury-attachments/holii-mano-mascota.png")}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label="Mascota HOLii animada: la mano"
+            className="block h-auto w-full object-contain" data-oid="c875676243"
+          />
+            </div>
+          </div>
         </motion.div>
       </motion.div>
       <motion.div style={{ y: p3Y, rotate: p3R }} className="pointer-events-none absolute bottom-[18%] right-[6%] z-10 hidden w-36 md:block" data-oid="202c701ddd" data-oid-style-dynamic="y,rotate">
@@ -69,7 +88,7 @@ export function Hero({ aura }: { aura: number }) {
             transition={{ duration: 0.9, ease }}
             className="origin-left" data-oid="d1dd79843d" data-oid-style-dynamic="y,scale"
           >
-            <img src={assetPath("mercury-attachments/holii-logo-hand.png")} alt="HOLii" className="w-full max-w-md rounded-xl border-2 border-foreground shadow-[6px_6px_0_var(--foreground)]" data-oid="30b8b412e0" />
+            <img src={assetPath("mercury-attachments/holii-logo-hand.png")} alt="HOLii" className="w-full max-w-md rounded-xl border-2 border-foreground shadow-[6px_6px_0_var(--foreground)]" data-oid="91c137002e" />
           </motion.div>
 
           <div className="mt-ds-lg overflow-visible" data-oid="213e3d0547">
@@ -82,7 +101,7 @@ export function Hero({ aura }: { aura: number }) {
           </div>
         </div>
 
-        <motion.div style={{ y: canY, rotate: canRotate }} className="pointer-events-none absolute -right-6 top-28 w-36 sm:w-44 md:relative md:right-0 md:top-0 md:mx-auto md:w-full md:max-w-xs" data-oid="7d402469cf" data-oid-style-dynamic="y,rotate">
+        <motion.div style={{ y: canY, rotate: canRotate }} className="pointer-events-none absolute -right-6 top-28 w-36 sm:w-44 md:relative md:right-0 md:top-0 md:-ml-ds-2xl md:mr-auto md:w-full md:max-w-xs" data-oid="7d402469cf" data-oid-style-dynamic="y,rotate">
           <div className="absolute inset-x-[10%] bottom-[2%] h-[8%] rounded-full bg-foreground opacity-30 blur-md" data-oid="e7e69dd8aa" />
           <motion.div animate={{ y: [0, -10, 0] }} transition={{ repeat: Infinity, duration: 3.2, ease: "easeInOut" }} data-oid="1ec6a94551">
             <img

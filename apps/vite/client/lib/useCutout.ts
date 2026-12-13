@@ -16,8 +16,10 @@ function cutout(src: string): Promise<string> {
     img.decoding = "async"
     img.onload = () => {
       try {
-        const max = 1400
-        const ratio = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight))
+        // Render at 2K (2048px longest edge), upscaling small sources with
+        // high-quality smoothing so the can stays crisp on retina screens.
+        const max = 2048
+        const ratio = max / Math.max(img.naturalWidth, img.naturalHeight)
         const w = Math.round(img.naturalWidth * ratio)
         const h = Math.round(img.naturalHeight * ratio)
         const canvas = document.createElement("canvas")
@@ -25,7 +27,12 @@ function cutout(src: string): Promise<string> {
         canvas.height = h
         const ctx = canvas.getContext("2d", { willReadFrequently: true })
         if (!ctx) return resolve(src)
+        ctx.imageSmoothingEnabled = true
+        ctx.imageSmoothingQuality = "high"
         ctx.drawImage(img, 0, 0, w, h)
+        // Already a transparent PNG? Use the original file untouched (sharpest).
+        const corners = [ctx.getImageData(0, 0, 1, 1), ctx.getImageData(w - 1, 0, 1, 1), ctx.getImageData(0, h - 1, 1, 1), ctx.getImageData(w - 1, h - 1, 1, 1)]
+        if (corners.every((c) => c.data[3] < 10)) return resolve(src)
         const data = ctx.getImageData(0, 0, w, h)
         const px = data.data
         const isBg = (i: number) => {
@@ -90,7 +97,7 @@ export function useCutout(src: string) {
   useEffect(() => {
     let alive = true
     cutout(src).then((url) => {
-      if (alive) setOut({ src: url, ready: url !== src })
+      if (alive) setOut({ src: url, ready: true })
     })
     return () => {
       alive = false
